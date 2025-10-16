@@ -1,0 +1,3 @@
+Dataset : https://www.kaggle.com/datasets/deepcontractor/car-price-prediction-challenge/data 
+Model : https://drive.google.com/drive/folders/1ZNAa8rbDm-cP0egS1Xw7WqDXvnV8foi7?usp=sharing
+Model Deploy : https://huggingface.co/spaces/mdickyk/milestone2

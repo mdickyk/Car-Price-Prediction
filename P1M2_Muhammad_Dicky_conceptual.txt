@@ -1,0 +1,108 @@
+======================================================================================================
+Nama : Muhammad Dicky Kurniawan
+Batch : HCK-031
+Milestone 2
+======================================================================================================
+
+Conceptual Problems
+
+
+1. Jelaskan latar belakang adanya bagging dan cara kerja bagging !
+
+    Bagging muncul karena model tunggal yang sering overfitting dan punya variasi prediksi tinggi. 
+Untuk mengatasinya, digunakan pendekatan dengan menggabungkan banyak model agar hasil lebih stabil 
+dan akurat.
+
+Cara kerja bagging :
+
+a. Bootstrap Sampling 
+    - Dari dataset asli, dibuat beberapa subset data dengan teknik sampling with replacement (bootstrap).
+
+    - Artinya, tiap subset bisa berisi data yang sama berulang kali, dan tidak semua data asli harus muncul di subset tertentu.
+
+b. Training Paralel
+    - Untuk setiap subset, dilatih sebuah model (biasanya tipe model yang sama, misalnya beberapa decision tree).
+
+    - Karena tiap model dilatih pada data yang sedikit berbeda, hasil prediksi antar-model bisa beragam.
+
+c. Agregasi Hasil 
+    - Untuk klasifikasi: hasil akhir ditentukan dengan majority voting (kelas yang paling sering dipilih).
+
+    - Untuk regresi: hasil akhir adalah rata-rata dari prediksi semua model.
+
+
+2. Jelaskan perbedaan cara kerja algoritma Random Forest dengan algoritma boosting yang Anda pilih !
+
+a. Random Forest
+
+Membangun banyak model (decision tree) lalu menggabungkan prediksinya (model-based)
+
+Cara kerja:
+
+    - Membuat banyak decision tree dari subset data (menggunakan teknik bagging + random feature selection).
+
+    - Untuk regresi, hasil prediksi tiap pohon dirata-rata → itulah prediksi akhir.
+
+Kelebihan:
+
+    - Stabil, tahan terhadap overfitting.
+
+    - Bisa menangani data numerik maupun kategorikal.
+
+Kelemahan:
+
+    - Lebih berat komputasi.
+
+    - Model sulit diinterpretasikan karena terdiri dari banyak pohon.
+
+
+b. KNeighbors Regressor (KNR)
+
+Tidak membangun model eksplisit, hanya mengandalkan kedekatan data (instance-based).
+
+Cara kerja:
+
+    - Tidak ada proses training kompleks, hanya menyimpan data.
+
+    - Saat prediksi, cari K tetangga terdekat dari data uji berdasarkan jarak (umumnya Euclidean).
+
+    - Nilai prediksi = rata-rata dari target tetangga tersebut.
+
+Kelebihan:
+
+    - Sederhana, mudah dipahami.
+
+    - Cocok untuk data dengan pola lokal yang jelas.
+
+Kelemahan:
+
+    - Sensitif terhadap skala fitur (perlu normalisasi/standarisasi).
+
+    - Boros memori dan lambat saat data besar, karena harus menghitung jarak ke semua titik.
+
+
+3. Jelaskan apa yang dimaksud dengan Cross Validation !
+
+    Cross Validation (CV) adalah teknik evaluasi model dengan cara membagi dataset menjadi beberapa bagian (folds), 
+lalu melatih dan menguji model secara bergantian pada setiap bagian tersebut.
+
+Cara Kerja :
+
+- Dataset dibagi menjadi K lipatan (misalnya 5 atau 10).
+
+- Model dilatih pada K-1 lipatan dan diuji pada 1 lipatan sisanya.
+
+- Proses diulang hingga setiap lipatan pernah menjadi data uji.
+
+- Hasil evaluasi = rata-rata skor dari semua lipatan.
+
+Tujuan :
+
+- Mengukur performa model lebih stabil dan objektif.
+
+- Mengurangi bias karena hanya menggunakan satu train-test split.
+
+- Membantu memilih model/hyperparameter terbaik.
+
+    Jadi, Cross Validation adalah cara menguji model berkali-kali dengan data latih & uji yang berbeda-beda, 
+lalu merata-ratakan hasilnya supaya evaluasi lebih akurat.
